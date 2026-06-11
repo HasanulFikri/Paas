@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Jalanan — Roastery Lokal</title>
+<style>
+  :root{
+    --cream:#F6F1E7;
+    --ink:#2B2118;
+    --rust:#C1572A;
+    --olive:#6E7456;
+    --line:rgba(43,33,24,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.5rem 5%;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-size:1.4rem;
+    font-weight:bold;
+    letter-spacing:0.05em;
+  }
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    margin-left:2rem;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  nav a:hover{ color:var(--rust); }
+
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:3rem;
+    padding:5rem 5%;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .hero .eyebrow{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    font-size:0.8rem;
+    color:var(--olive);
+    margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:3.2rem;
+    line-height:1.1;
+    margin-bottom:1.2rem;
+  }
+  .hero p{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:1.05rem;
+    color:#5a4d40;
+    max-width:38ch;
+    margin-bottom:2rem;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--rust);
+    color:#fff;
+    padding:0.9rem 2rem;
+    text-decoration:none;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    border-radius:2px;
+    transition:background 0.2s ease;
+  }
+  .btn:hover{ background:#a8481f; }
+
+  .hero-visual{
+    aspect-ratio:4/5;
+    background:
+      radial-gradient(circle at 30% 30%, #d8b48a, transparent 60%),
+      var(--olive);
+    border-radius:4px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-visual::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(
+      135deg,
+      rgba(0,0,0,0.05) 0px,
+      rgba(0,0,0,0.05) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  }
+
+  .strip{
+    background:var(--ink);
+    color:var(--cream);
+    padding:1.2rem 5%;
+    display:flex;
+    justify-content:center;
+    gap:4rem;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    flex-wrap:wrap;
+  }
+
+  section.menu{
+    padding:5rem 5%;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  section.menu h2{
+    font-size:2rem;
+    margin-bottom:0.5rem;
+  }
+  section.menu .sub{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    color:var(--olive);
+    text-transform:uppercase;
+    letter-spacing:0.2em;
+    font-size:0.8rem;
+    margin-bottom:3rem;
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2.5rem;
+  }
+  .menu-item{
+    border-top:1px solid var(--line);
+    padding-top:1.2rem;
+  }
+  .menu-item h3{
+    font-size:1.2rem;
+    margin-bottom:0.4rem;
+    display:flex;
+    justify-content:space-between;
+  }
+  .menu-item h3 span{
+    color:var(--rust);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:1rem;
+  }
+  .menu-item p{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.9rem;
+    color:#5a4d40;
+  }
+
+  section.about{
+    background:var(--olive);
+    color:var(--cream);
+    padding:5rem 5%;
+  }
+  .about-inner{
+    max-width:700px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .about-inner h2{
+    font-size:2.2rem;
+    margin-bottom:1.2rem;
+  }
+  .about-inner p{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:1.05rem;
+    opacity:0.9;
+  }
+
+  footer{
+    padding:3rem 5%;
+    text-align:center;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.85rem;
+    color:#8a7c6c;
+  }
+  footer a{ color:var(--rust); text-decoration:none; }
+
+  @media (max-width: 768px){
+    .hero{ grid-template-columns:1fr; padding:3rem 6%; }
+    .hero h1{ font-size:2.2rem; }
+    .menu-grid{ grid-template-columns:1fr; }
+    .strip{ gap:1.5rem; font-size:0.75rem; }
+    nav a{ margin-left:1rem; font-size:0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Kopi Jalanan</div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#about">Tentang</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Roastery &amp; kedai kopi — sejak 2018</div>
+    <h1>Kopi yang dipanggang dekat rumahmu, diseduh dengan niat.</h1>
+    <p>Kami memilih biji dari petani lokal, memanggang dalam batch kecil tiap minggu, dan menyeduhnya satu per satu di kedai kami.</p>
+    <a class="btn" href="#menu">Lihat menu</a>
+  </div>
+  <div class="hero-visual" role="img" aria-label="Ilustrasi tekstur biji kopi"></div>
+</section>
+
+<div class="strip">
+  <span>Buka tiap hari 07.00–21.00</span>
+  <span>Biji dari Aceh, Toraja, Flores</span>
+  <span>Self pickup &amp; delivery</span>
+</div>
+
+<section class="menu" id="menu">
+  <h2>Menu pilihan</h2>
+  <div class="sub">Diseduh sesuai pesanan</div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <h3>Kopi susu gula aren <span>Rp 22rb</span></h3>
+      <p>Espresso double shot, susu segar, gula aren asli.</p>
+    </div>
+    <div class="menu-item">
+      <h3>V60 single origin <span>Rp 28rb</span></h3>
+      <p>Biji pilihan minggu ini, diseduh manual sesuai pesanan.</p>
+    </div>
+    <div class="menu-item">
+      <h3>Cold brew 12 jam <span>Rp 25rb</span></h3>
+      <p>Diseduh dingin semalaman, halus dan rendah asam.</p>
+    </div>
+    <div class="menu-item">
+      <h3>Americano <span>Rp 18rb</span></h3>
+      <p>Espresso dengan air panas, sederhana dan kuat.</p>
+    </div>
+    <div class="menu-item">
+      <h3>Matcha latte <span>Rp 24rb</span></h3>
+      <p>Matcha grade ceremonial dengan susu segar.</p>
+    </div>
+    <div class="menu-item">
+      <h3>Roti bakar gula <span>Rp 15rb</span></h3>
+      <p>Roti panggang mentega dengan taburan gula pasir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <h2>Dari kebun ke cangkir</h2>
+    <p>Kami bekerja langsung dengan petani kopi lokal, memastikan harga yang adil dan kualitas biji yang konsisten. Setiap batch dipanggang dalam jumlah kecil agar rasa tetap segar saat sampai ke cangkirmu.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  Jl. Melati No. 12, Kota — Buka 07.00–21.00 setiap hari<br>
+  Hubungi kami: <a href="https://wa.me/6281234567890">WhatsApp</a> · <a href="mailto:halo@kopijalanan.id">halo@kopijalanan.id</a>
+</footer>
+
+</body>
+</html>
